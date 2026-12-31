@@ -8,11 +8,12 @@
 body {
     background: #080d18;
     color: white;
-    font-family: Arial;
+    font-family: Arial, sans-serif;
     text-align: center;
     padding: 20px;
 }
 h1 { color: #00bfff; }
+
 .card {
     background: #141e30;
     padding: 22px;
@@ -20,6 +21,7 @@ h1 { color: #00bfff; }
     border-radius: 12px;
     border: 1px solid #087ca7;
 }
+
 button {
     background: #007ca8;
     color: white;
@@ -28,6 +30,24 @@ button {
     border-radius: 8px;
     width: 100%;
     font-size: 16px;
+    cursor: pointer;
+}
+
+button:active {
+    background: #005577;
+}
+
+#maintenance {
+    display: none;
+    background: #201c12;
+    border: 1px solid #ffb000;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+#maintenance h2 {
+    color: #ffb000;
 }
 </style>
 </head>
@@ -37,44 +57,66 @@ button {
 <h1>FELLAS CYBERLAB</h1>
 <p>Your Personal Security Learning Hub</p>
 
-<div class="card">
-<h3>Network Diagnostics</h3>
-<button onclick="window.location.href='fellas_network.html'">Open Tool</button>
+<div id="maintenance" role="status" aria-live="polite">
+    <h2 id="noticeTitle">UNDER MAINTENANCE</h2>
+    <p>This feature is currently being worked on.</p>
+    <p><strong>Notice from the Developer: FELLAS.</strong></p>
+    <p>Please check back soon. Thank you for your patience.</p>
+    <button onclick="closeNotice()">Close Notice</button>
 </div>
 
 <div class="card">
-<h3>Password Analyser</h3>
-<button onclick="location.href='fellas_password.html'">Open Tool</button>
+    <h3>Network Diagnostics</h3>
+    <button onclick="showNotice('Network Diagnostics')">Open Tool</button>
 </div>
 
 <div class="card">
-<h3>File Integrity Checker</h3>
-<button onclick="window.location.href='fellas_file_checker.html'">Open Tool</button>
+    <h3>Password Analyser</h3>
+    <button onclick="showNotice('Password Analyser')">Open Tool</button>
 </div>
 
 <div class="card">
-<h3>Security Log Analyser</h3>
-<button onclick="window.location.href='fellas_log_analyser.html'">Open Tool</button>
+    <h3>File Integrity Checker</h3>
+    <button onclick="showNotice('File Integrity Checker')">Open Tool</button>
 </div>
 
 <div class="card">
-<h3>Learning Centre</h3>
-<button onclick="window.location.href='fellas_learning_centre.html'">Open Tool</button>
+    <h3>Security Log Analyser</h3>
+    <button onclick="showNotice('Security Log Analyser')">Open Tool</button>
 </div>
 
+<div class="card">
+    <h3>Learning Centre</h3>
+    <button onclick="showNotice('Learning Centre')">Open Tool</button>
+</div>
 
 <div class="card">
-<h3>Settings</h3>
-<button onclick="window.location.href='fellas_settings.html'">Open Settings</button>
+    <h3>Settings</h3>
+    <button onclick="showNotice('Settings')">Open Settings</button>
 </div>
+
 <div class="card">
-<h3>About FELLAS</h3>
-<p>Discover the project, mission and developer.</p>
-<button onclick="window.location.href='FELLAS_ABOUT.html'">
-Explore About
-</button>
+    <h3>About FELLAS</h3>
+    <p>Discover the project, mission and developer.</p>
+    <button onclick="showNotice('About FELLAS')">Explore About</button>
 </div>
+
 <p>FELLAS CYBERLAB | VERSION 2.0</p>
+
+<script>
+function showNotice(feature) {
+    document.getElementById("noticeTitle").textContent =
+        feature + " — UNDER MAINTENANCE";
+
+    const notice = document.getElementById("maintenance");
+    notice.style.display = "block";
+    notice.scrollIntoView({ behavior: "smooth" });
+}
+
+function closeNotice() {
+    document.getElementById("maintenance").style.display = "none";
+}
+</script>
 
 </body>
 </html>
