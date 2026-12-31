@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FELLAS File Integrity Checker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+  background: #080d18;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 20px;
+}
+.card {
+  background: #141e30;
+  padding: 22px;
+  border-radius: 12px;
+  margin-top: 25px;
+}
+button {
+  background: #007ca8;
+  color: white;
+  border: none;
+  padding: 13px;
+  border-radius: 8px;
+  width: 100%;
+  margin-top: 15px;
+}
+</style>
+</head>
+<body>
+<h2>FELLAS CYBERLAB</h2>
+<div class="card">
+<h3>File Integrity Checker</h3>
+<p>Select a file to calculate its SHA-256 hash.</p>
+<input type="file" id="file">
+<button onclick="checkFile()">Calculate SHA-256</button>
+<p id="result">Waiting for a file...</p>
+</div>
+<script>
+async function checkFile() {
+  const file = document.getElementById("file").files[0];
+  const result = document.getElementById("result");
+  if (!file) {
+    result.textContent = "Please select a file first.";
+    return;
+  }
+  try {
+    const data = await file.arrayBuffer();
+    const hash = await crypto.subtle.digest("SHA-256", data);
+    const bytes = Array.from(new Uint8Array(hash));
+    const hex = bytes.map(b => b.toString(16).padStart(2, "0")).join("");
+    result.textContent = "SHA-256: " + hex;
+  } catch (error) {
+    result.textContent = "Error: " + error.message;
+  }
+}
+</script>
+</body>
+</html>
