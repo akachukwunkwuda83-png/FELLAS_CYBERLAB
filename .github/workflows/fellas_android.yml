@@ -32,6 +32,7 @@ jobs:
 
       - name: Build Fellas APK
         run: |
+          yes | buildozer android update
           buildozer android debug
 
       - name: Upload Fellas APK
