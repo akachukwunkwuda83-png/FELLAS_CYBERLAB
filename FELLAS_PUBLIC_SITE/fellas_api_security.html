@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FELLAS API SECURITY</title>
+<style>
+*{box-sizing:border-box}
+body{background:#050914;color:#eaf2ff;font-family:Arial;padding:18px}
+h1{color:#00e5ff}
+.card{background:#101b30;border:1px solid #17466b;padding:18px;border-radius:12px;margin:14px 0}
+.value{font-size:24px;color:#00ff91}
+input{width:100%;padding:12px;margin:8px 0;background:#071326;color:white;border:1px solid #17466b;border-radius:7px}
+button{padding:12px;background:#00bcd4;border:0;border-radius:7px;font-weight:bold;margin:5px 0}
+.event{padding:10px;border-bottom:1px solid #24354c;font-size:13px}
+</style>
+</head>
+<body>
+
+<h1>FELLAS CYBERLAB</h1>
+<p>API SECURITY MONITOR</p>
+
+<div class="card">
+<h3>MONITOR STATUS</h3>
+<div class="value" id="status">READY</div>
+</div>
+
+<div class="card">
+<h3>ENDPOINT MONITOR</h3>
+<input id="endpoint" type="url" placeholder="Enter your own API endpoint">
+<button onclick="checkAPI()">CHECK ENDPOINT</button>
+</div>
+
+<div class="card">
+<h3>LAST RESPONSE</h3>
+<div class="value" id="response">NONE</div>
+</div>
+
+<div class="card">
+<h3>RESPONSE TIME</h3>
+<div class="value" id="latency">--</div>
+</div>
+
+<div class="card">
+<h3>CHECK HISTORY</h3>
+<div id="events">No activity yet.</div>
+</div>
+
+<script>
+function log(message){
+const box=document.getElementById("events");
+
+if(box.textContent==="No activity yet.")
+box.innerHTML="";
+
+const item=document.createElement("div");
+item.className="event";
+item.textContent=new Date().toLocaleTimeString()+" — "+message;
+box.prepend(item);
+
+while(box.children.length>40)
+box.removeChild(box.lastChild);
+}
+
+async function checkAPI(){
+const url=document.getElementById("endpoint").value.trim();
+
+if(!url){
+alert("Enter your API endpoint first.");
+return;
+}
+
+try{
+const parsed=new URL(url);
+
+if(parsed.protocol!=="https:" && parsed.hostname!=="localhost" && parsed.hostname!=="127.0.0.1"){
+throw new Error("Use HTTPS or localhost.");
+}
+
+document.getElementById("status").textContent="CHECKING";
+
+const start=performance.now();
+
+const result=await fetch(parsed.href,{
+method:"GET",
+cache:"no-store",
+signal:AbortSignal.timeout(8000)
+});
+
+const elapsed=performance.now()-start;
+
+document.getElementById("response").textContent=result.status;
+document.getElementById("latency").textContent=elapsed.toFixed(0)+" ms";
+document.getElementById("status").textContent=result.ok?"AVAILABLE":"HTTP ERROR";
+
+log("Endpoint returned HTTP "+result.status+" in "+elapsed.toFixed(0)+" ms");
+
+}catch(error){
+document.getElementById("status").textContent="UNREACHABLE";
+document.getElementById("response").textContent="FAILED";
+log("Endpoint check failed: "+error.message);
+}
+}
+</script>
+
+</body>
+</html>
