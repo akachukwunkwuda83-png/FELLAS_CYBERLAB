@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FELLAS OFFENSIVE RECON</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050914;color:#e8f1ff;font-family:Arial}
+header{padding:22px;background:#101b2d;border-bottom:2px solid #00d9ff}
+h1{color:#00d9ff}
+main{padding:16px}
+.card{background:#101b2d;padding:18px;margin-bottom:16px;border-radius:12px;border:1px solid #24415b}
+input{width:100%;padding:14px;background:#050914;color:white;border:1px solid #00d9ff;border-radius:7px;margin:12px 0}
+button{width:100%;padding:13px;background:#00c9e8;color:#001018;border:0;border-radius:7px;font-weight:bold}
+.result{white-space:pre-wrap;overflow-wrap:anywhere;background:#050914;padding:14px;border-radius:8px;min-height:90px}
+small{color:#00d9ff}
+</style>
+</head>
+<body>
+
+<header>
+<small>FELLAS CYBERLAB / SECURITY DIVISION</small>
+<h1>⚔ FELLAS OFFENSIVE RECON</h1>
+<p>Authorized Domain Intelligence</p>
+</header>
+
+<main>
+<div class="card">
+<h3>01 / TARGET DOMAIN</h3>
+<input id="domain" placeholder="example.com">
+<button onclick="scan()">START RECONNAISSANCE</button>
+</div>
+
+<div let controller = new AbortController();
+let timer = setTimeout(() => controller.abort(), 4000);
+
+let r = await fetch(
+"https://dns.google/resolve?name="+encodeURIComponent(d)+"&type=A",
+{signal:controller.signal}
+);
+
+clearTimeout(timer);
+let data = await r.json();</div>
+
+<div let controller = new AbortController();
+let timer = setTimeout(() => controller.abort(), 4000);
+
+let r = await fetch("https://"+d,{
+method:"HEAD",
+mode:"no-cors",
+signal:controller.signal
+});
+
+clearTimeout(timer);
+
+<div class="card">
+<h3>04 / SECURITY REPORT</h3>
+<div class="result" id="report">No report generated.</div>
+<button onclick="downloadReport()">DOWNLOAD REPORT</button>
+</div>
+</main>
+
+<script>
+let savedReport="";
+
+function validDomain(d){
+return /^(?=.{1,253}$)([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}$/.test(d);
+}
+
+async function scan(){
+let d=document.getElementById("domain").value.trim().toLowerCase();
+
+if(!validDomain(d)){
+alert("Enter a valid domain name.");
+return;
+}
+
+document.getElementById("dns").textContent="Inspecting DNS records...";
+document.getElementById("https").textContent="Checking HTTPS availability...";
+
+let lines=[];
+lines.push("FELLAS CYBERLAB RECON REPORT");
+lines.push("Domain: "+d);
+lines.push("Date: "+new Date().toLocaleString());
+
+try{
+let r=await fetch(
+"https://dns.google/resolve?name="+encodeURIComponent(d)+"&type=A"
+);
+let data=await r.json();
+
+lines.push("\nDNS A RECORDS:");
+
+let answers=data.Answer||[];
+
+if(answers.length){
+answers.forEach(a=>lines.push(a.data));
+}else{
+lines.push("No A records returned.");
+}
+
+document.getElementById("dns").textContent=
+lines.slice(0,5).join("\n");
+
+}catch(e){
+lines.push("\nDNS lookup unavailable.");
+document.getElementById("dns").textContent=
+"DNS lookup unavailable.";
+}
+
+try{
+let r=await fetch("https://"+d,{
+method:"HEAD",
+mode:"no-cors"
+});
+
+lines.push("\nHTTPS:");
+lines.push("HTTPS request attempted.");
+lines.push("Browser security restrictions prevent response verification.");
+
+document.getElementById("https").textContent=
+"HTTPS request attempted.\nResponse details restricted by browser.";
+
+}catch(e){
+lines.push("\nHTTPS connection could not be verified.");
+document.getElementById("https").textContent=
+"HTTPS connection could not be verified.";
+}
+
+savedReport=lines.join("\n");
+
+document.getElementById("report").textContent=
+savedReport+"\n\nRECONNAISSANCE FINISHED.";
+}
+
+function downloadReport(){
+if(!savedReport){
+alert("Run a scan first.");
+return;
+}
+
+let blob=new Blob([savedReport],{type:"text/plain"});
+let a=document.createElement("a");
+a.href=URL.createObjectURL(blob);
+a.download="FELLAS_RECON_REPORT.txt";
+a.click();
+URL.revokeObjectURL(a.href);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FELLAS Settings</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+  background: #080d18;
+  color: white;
+  font-family: Arial;
+  padding: 20px;
+  transition: 0.3s;
+}
+h2 { color: #00bfff; text-align: center; }
+.card {
+  background: #141e30;
+  padding: 18px;
+  border-radius: 12px;
+  margin: 15px 0;
+}
+button {
+  background: #007ca8;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  width: 100%;
+  margin-top: 10px;
+}
+.light {
+  background: #eef3f8;
+  color: #142033;
+}
+.light .card { background: #dce6f0; }
+</style>
+</head>
+<body>
+
+<h2>FELLAS CYBERLAB</h2>
+<p style="text-align:center">SETTINGS</p>
+
+<div class="card">
+<h3>Appearance</h3>
+<p>Change the dashboard appearance.</p>
+<button onclick="toggleTheme()">Toggle Dark / Light Mode</button>
+</div>
+
+<div class="card">
+<h3>Application Information</h3>
+<p>Name: FELLAS CYBERLAB</p>
+<p>Version: 2.0</p>
+<p>Purpose: Cybersecurity Education</p>
+</div>
+
+<div class="card">
+<h3>Reset Appearance</h3>
+<p>Restore the default dark appearance.</p>
+<button onclick="resetTheme()">Reset Theme</button>
+</div>
+
+<script>
+function applyTheme(theme) {
+  document.body.classList.toggle("light", theme === "light");
+}
+function toggleTheme() {
+  const next = document.body.classList.contains("light") ? "dark" : "light";
+  localStorage.setItem("fellasTheme", next);
+  applyTheme(next);
+}
+function resetTheme() {
+  localStorage.setItem("fellasTheme", "dark");
+  applyTheme("dark");
+}
+applyTheme(localStorage.getItem("fellasTheme") || "dark");
+</script>
+
+</body>
+</html>

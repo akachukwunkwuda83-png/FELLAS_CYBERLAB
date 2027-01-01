@@ -7,6 +7,7 @@ source.include_exts = py,html,kv,png,jpg,atlas
 version = 1.0
 requirements = python3,kivy
 orientation = portrait
+android.permissions = INTERNET,ACCESS_NETWORK_STATE,ACCESS_WIFI_STATE
 fullscreen = 0
 android.api = 35
 android.sdk_path = /usr/local/lib/android/sdk

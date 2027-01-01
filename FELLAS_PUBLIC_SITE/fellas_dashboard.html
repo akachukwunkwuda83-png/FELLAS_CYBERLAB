@@ -187,7 +187,150 @@ footer span { text-align:center; }
 }
 .card {transition:transform .2s,border-color .2s;}
 .card:active {transform:scale(.98);border-color:#00c8ff;}
-\n</style>
+\n
+/* FELLAS CYBERLAB 2.0 — ROYAL EDITION */
+
+body {
+    background:
+        radial-gradient(ellipse at top, #10294a 0%, transparent 48%),
+        linear-gradient(145deg,#050914,#081426 55%,#050914);
+    color:#edf6ff;
+}
+
+header {
+    background:linear-gradient(135deg,#101d35,#07101e 70%,#17243a);
+    border-bottom:2px solid #c5a04b;
+    box-shadow:0 8px 30px #0008;
+}
+
+.logo {
+    color:#e6bd62;
+    font-size:30px;
+    letter-spacing:3px;
+    text-shadow:0 0 18px #c5a04b55;
+}
+
+.subtitle {
+    color:#69dfff;
+}
+
+.status {
+    background:linear-gradient(110deg,#101e30,#0a1928);
+    border:1px solid #b99445;
+    box-shadow:inset 0 0 18px #c5a04b0c;
+}
+
+.online {
+    text-shadow:0 0 10px #00ff9d77;
+}
+
+.section-title {
+    color:#e6bd62;
+    font-weight:800;
+    border-left:3px solid #00c8ff;
+    padding-left:12px;
+}
+
+.guard,.command-panel {
+    background:linear-gradient(135deg,#142c48,#091523);
+    border:1px solid #b99445;
+    box-shadow:0 10px 28px #0005;
+}
+
+.guard h2,.command-panel h2 {
+    color:#e6bd62;
+}
+
+.card {
+    background:linear-gradient(145deg,#14243a,#0a1422);
+    border:1px solid #245276;
+    border-radius:16px;
+    box-shadow:0 7px 18px #0004;
+    transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+
+.card h3 {
+    color:#e8c66e;
+}
+
+.card p {
+    color:#a8bdd2;
+}
+
+.card:active {
+    transform:scale(.98);
+    border-color:#00c8ff;
+}
+
+button {
+    background:linear-gradient(110deg,#123e60,#07577c);
+    border:1px solid #00c8ff;
+    color:#fff;
+    border-radius:10px;
+    transition:filter .2s,transform .2s;
+}
+
+button:active {
+    background:linear-gradient(110deg,#b99445,#e6bd62);
+    color:#07111f;
+    transform:scale(.98);
+}
+
+.tool-search input {
+    background:#0d1b2c;
+    border:1px solid #b99445;
+    outline:none;
+}
+
+.tool-search input:focus {
+    border-color:#00c8ff;
+    box-shadow:0 0 12px #00c8ff44;
+}
+
+.command-stats div {
+    background:#0a1727;
+    border:1px solid #31516a;
+}
+
+.command-stats strong {
+    color:#e6bd62;
+}
+
+#notice {
+    background:#211b10;
+    border:1px solid #e6bd62;
+}
+
+footer {
+    background:#070e1a;
+    border-top:1px solid #b99445;
+    color:#e6bd62;
+    backdrop-filter:blur(12px);
+    padding-bottom:calc(14px + env(safe-area-inset-bottom));
+}
+
+a:focus-visible,button:focus-visible,input:focus-visible {
+    outline:2px solid #00c8ff;
+    outline-offset:3px;
+}
+
+@media(min-width:700px) {
+    .card:hover {
+        transform:translateY(-4px);
+        border-color:#e6bd62;
+        box-shadow:0 12px 25px #0006;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation:none!important;
+        transition:none!important;
+        scroll-behavior:auto!important;
+    }
+}
+
+</style>
 </head>
 
 <body>
@@ -256,6 +399,20 @@ footer span { text-align:center; }
 
 <div class="grid">
 <div class="card">
+<div class="icon">⚔️</div>
+<h3>FELLAS OFFENSIVE RECON</h3>
+<p>Authorized reconnaissance and security assessment.</p>
+<button onclick="location.href='fellas_offensive_recon.html'">LAUNCH RECON</button>
+</div>
+
+<div class="card">
+<div class="icon">🛡️</div>
+<h3>FELLAS DIGITAL SHIELD</h3>
+<p>Local network and API security checks.</p>
+<button onclick="location.href='fellas_digital_shield.html'">ACTIVATE SHIELD</button>
+</div>
+
+<div class="card">
 <div class="icon">🔐</div>
 <h3>FELLAS API SECURITY</h3>
 <p>Monitor authorized API endpoints and response health.</p>
@@ -275,6 +432,14 @@ footer span { text-align:center; }
 <p>Inspect suspicious URLs for basic security warning signs.</p>
 <button onclick="location.href='fellas_threat_intelligence.html'">OPEN THREAT CENTER</button>
 </div>
+
+<div class="card">
+<div class="icon">⚡</div>
+<h3>ONE-TAP EXECUTOR</h3>
+<p>Execute local diagnostic commands and inspect live results.</p>
+<button onclick="location.href='fellas_executor.html'">OPEN EXECUTOR</button>
+</div>
+
 
 <div class="card">
 <div class="icon">🌐</div>
@@ -347,6 +512,13 @@ footer span { text-align:center; }
 <button onclick="location.href='fellas_about.html'">OPEN ABOUT</button>
 </div>
 
+<div class="card">
+<div class="icon">👨‍💻</div>
+<h3>DEVELOPER</h3>
+<p>Meet the creator behind FELLAS CYBERLAB GLOBAL.</p>
+<button onclick="location.href='fellas_developer.html'">MEET DEVELOPER</button>
+</div>
+
 </div>
 
 <div id="notice">
@@ -357,6 +529,17 @@ footer span { text-align:center; }
 </div>
 
 </main>
+
+
+<div style="text-align:center;padding:20px;">
+<a href="fellas_contact.html"
+style="display:inline-block;padding:15px 25px;
+background:linear-gradient(135deg,#d6ad51,#00c8ff);
+color:#06101e;text-decoration:none;border-radius:10px;
+font-weight:bold;letter-spacing:1px;">
+✉ CONTACT FELLAS — DEVELOPER ACCESS
+</a>
+</div>
 
 <footer>
 <span>⌂<br>HOME</span>

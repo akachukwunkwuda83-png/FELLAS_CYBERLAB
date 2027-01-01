@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FELLAS THREAT INTELLIGENCE</title>
+<style>
+*{box-sizing:border-box}
+body{background:#050914;color:#eaf2ff;font-family:Arial;padding:18px}
+h1{color:#00e5ff}
+.card{background:#101b30;border:1px solid #17466b;padding:18px;border-radius:12px;margin:14px 0}
+.value{font-size:22px;color:#00ff91;overflow-wrap:anywhere}
+input{width:100%;padding:12px;background:#071326;color:white;border:1px solid #17466b;border-radius:7px;margin:8px 0}
+button{background:#00bcd4;padding:12px;border:0;border-radius:7px;font-weight:bold;margin:5px 0}
+.event{padding:10px;border-bottom:1px solid #24354c;font-size:13px}
+</style>
+</head>
+<body>
+
+<h1>FELLAS CYBERLAB</h1>
+<p>THREAT INTELLIGENCE CENTER</p>
+
+<div class="card">
+<h3>INTELLIGENCE STATUS</h3>
+<div class="value" id="status">READY</div>
+</div>
+
+<div class="card">
+<h3>URL ANALYSIS</h3>
+<input id="url" type="text" placeholder="Enter URL to inspect">
+<button onclick="analyzeURL()">ANALYZE URL</button>
+<div class="value" id="result">AWAITING INPUT</div>
+</div>
+
+<div class="card">
+<h3>DOMAIN INFORMATION</h3>
+<div class="value" id="domain">NONE</div>
+</div>
+
+<div class="card">
+<h3>SECURITY INDICATORS</h3>
+<div id="indicators">No indicators detected.</div>
+</div>
+
+<div class="card">
+<h3>ANALYSIS HISTORY</h3>
+<div id="history">No previous analyses.</div>
+</div>
+
+<script>
+function addHistory(message){
+const box=document.getElementById("history");
+if(box.textContent==="No previous analyses.")box.innerHTML="";
+const item=document.createElement("div");
+item.className="event";
+item.textContent=new Date().toLocaleString()+" — "+message;
+box.prepend(item);
+while(box.children.length>30)box.lastChild.remove();
+}
+
+function analyzeURL(){
+const input=document.getElementById("url").value.trim();
+const result=document.getElementById("result");
+const domainBox=document.getElementById("domain");
+const indicators=document.getElementById("indicators");
+
+if(!input){
+alert("Enter a URL first.");
+return;
+}
+
+try{
+const parsed=new URL(input);
+
+if(!["http:","https:"].includes(parsed.protocol))
+throw new Error("Unsupported URL protocol");
+
+let flags=[];
+
+if(parsed.protocol!=="https:")
+flags.push("Connection does not use HTTPS");
+
+if(parsed.username||parsed.password)
+flags.push("URL contains embedded credentials");
+
+if(parsed.hostname.startsWith("xn--"))
+flags.push("Internationalized domain name; inspect carefully");
+
+if(/^\d{1,3}(\.\d{1,3}){3}$/.test(parsed.hostname))
+flags.push("Uses an IP address instead of a domain name");
+
+domainBox.textContent=parsed.hostname;
+
+if(flags.length){
+result.textContent="REVIEW RECOMMENDED";
+result.style.color="#ffcc00";
+indicators.innerHTML="";
+flags.forEach(flag=>{
+const item=document.createElement("div");
+item.className="event";
+item.textContent="⚠ "+flag;
+indicators.appendChild(item);
+});
+}else{
+result.textContent="NO BASIC WARNING INDICATORS";
+result.style.color="#00ff91";
+indicators.textContent="No basic URL indicators detected.";
+}
+
+addHistory(parsed.hostname+" — "+flags.length+" indicators");
+
+document.getElementById("status").textContent="ANALYSIS COMPLETE";
+
+}catch(error){
+result.textContent="INVALID URL";
+domainBox.textContent="NONE";
+indicators.textContent=error.message;
+document.getElementById("status").textContent="INPUT ERROR";
+}
+}
+</script>
+
+</body>
+</html>

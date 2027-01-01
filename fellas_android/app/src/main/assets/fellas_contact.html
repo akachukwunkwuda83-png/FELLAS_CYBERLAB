@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FELLAS CYBERLAB | RESTRICTED CONTACT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:25px;background:#06101e;color:#eaf5ff;
+font-family:Arial,sans-serif}
+main{max-width:650px;margin:45px auto}
+.card{background:#102238;border:1px solid #b99745;
+border-radius:16px;padding:25px;margin-bottom:20px;
+box-shadow:0 0 25px #007ca522}
+h1,h2{color:#e5bd62;text-align:center}
+p{line-height:1.7}
+input,textarea{width:100%;padding:14px;margin:10px 0;
+border-radius:8px;border:1px solid #28719a;
+background:#071525;color:white}
+button{width:100%;padding:14px;margin-top:12px;
+border:0;border-radius:8px;background:#d6ad51;
+color:#07111f;font-weight:bold;cursor:pointer}
+.note{font-size:13px;color:#b9c8d8}
+#contactArea{display:none}
+#message{min-height:130px}
+footer{text-align:center;color:#d6ad51;font-size:12px;
+margin-top:30px}
+</style>
+</head>
+<body>
+<main>
+<div class="card">
+<h1>FELLAS CYBERLAB</h1>
+<h2>RESTRICTED DEVELOPER CONTACT</h2>
+<p style="text-align:center">
+This area is intended for genuine project enquiries,
+collaboration ideas and responsible technical discussions.
+</p>
+<div id="gate">
+<label for="access">ENTER DEVELOPER ACCESS CODE</label>
+<input id="access" type="password" placeholder="Access code">
+<button onclick="verifyCode()">VERIFY ACCESS</button>
+<p id="status" class="note" role="status"></p>
+</div>
+</div>
+
+<div class="card" id="contactArea">
+<h2>CONTACT FELLAS</h2>
+<p>
+Please keep enquiries respectful, relevant and clear.
+Do not submit passwords, private information or sensitive data.
+All enquiries are subject to review.
+</p>
+<textarea id="message" placeholder="Write your project enquiry here..."></textarea>
+<button onclick="copyEnquiry()">COPY ENQUIRY</button>
+<p id="copyStatus" class="note"></p>
+<p class="note">
+Copying your enquiry does not send it. You must share it through
+a contact channel independently provided by the developer.
+No personal contact details are published on this page.
+</p>
+</div>
+
+<button onclick="location.href='fellas_developer.html'">
+BACK TO DEVELOPER PROFILE
+</button>
+<button onclick="location.href='fellas_dashboard.html'">
+BACK TO FELLAS DASHBOARD
+</button>
+
+<footer>
+FELLAS CYBERLAB GLOBAL<br>
+DEVELOPER: FELLAS<br>
+LEARN • BUILD • PROTECT
+</footer>
+</main>
+
+<script>
+let attempts = 0;
+let lockedUntil = 0;
+
+function verifyCode(){
+    const status = document.getElementById("status");
+    if(Date.now() < lockedUntil){
+        status.textContent = "Too many attempts. Please wait before trying again.";
+        return;
+    }
+
+    const entered = document.getElementById("access").value;
+
+    if(entered === "FELLAS-ACCESS-27"){
+        document.getElementById("gate").style.display = "none";
+        document.getElementById("contactArea").style.display = "block";
+    }else{
+        attempts++;
+        status.textContent = "Access denied. Check your code.";
+        if(attempts >= 3){
+            lockedUntil = Date.now() + 60000;
+            attempts = 0;
+            status.textContent = "Access temporarily locked for 60 seconds.";
+        }
+    }
+}
+
+function copyEnquiry(){
+    const message = document.getElementById("message").value.trim();
+    const status = document.getElementById("copyStatus");
+
+    if(!message){
+        status.textContent = "Write an enquiry first.";
+        return;
+    }
+
+    const text = "FELLAS CYBERLAB DEVELOPER ENQUIRY\n\n" + message;
+    navigator.clipboard.writeText(text).then(()=>{
+        status.textContent = "Enquiry copied successfully.";
+    }).catch(()=>{
+        status.textContent = "Copy unavailable. Please select and copy your message manually.";
+    });
+}
+</script>
+</body>
+</html>

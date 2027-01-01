@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FELLAS Network Diagnostics</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+    background: #080d18;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    padding: 20px;
+}
+h1 { color: #00bfff; }
+.card {
+    background: #141e30;
+    padding: 22px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+button {
+    background: #007ca8;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 8px;
+    width: 100%;
+    font-size: 16px;
+}
+#result { margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<h1>FELLAS CYBERLAB</h1>
+<h2>Network Diagnostics</h2>
+
+<div class="card">
+<p>Test your internet connection.</p>
+<button onclick="checkNetwork()">Run Connection Test</button>
+<div id="result">Waiting for test...</div>
+</div>
+
+<script>
+async function checkNetwork() {
+    const result = document.getElementById("result");
+    result.innerHTML = "Checking connection...";
+
+    try {
+        const response = await fetch(
+            "https://www.google.com/generate_204",
+            { mode: "no-cors", cache: "no-store" }
+        );
+
+        result.innerHTML =
+            "Request completed. Your browser attempted the connection.";
+    } catch (error) {
+        result.innerHTML =
+            "Connection request failed. Check your internet connection.";
+    }
+}
+</script>
+
+</body>
+</html>

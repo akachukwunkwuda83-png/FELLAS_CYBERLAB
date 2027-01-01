@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050914">
+<title>FELLAS DIGITAL SHIELD</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;padding:20px;background:#050914;
+color:#e8f3ff;font-family:Arial,sans-serif
+}
+.container{max-width:750px;margin:auto}
+header,.panel{
+background:linear-gradient(135deg,#102d48,#080d1b);
+border:1px solid #087ca7;
+border-radius:15px;padding:20px;margin-bottom:15px
+}
+h1,h2{color:#00c8ff}
+.subtitle{color:#829bb5;font-size:11px;letter-spacing:2px}
+.status{
+padding:15px;background:#071522;
+border:1px solid #087c69;border-radius:10px;
+margin-top:15px;color:#00ff9d
+}
+button{
+width:100%;padding:15px;margin-top:12px;
+background:#073354;color:white;
+border:1px solid #008fc5;border-radius:9px;
+font-weight:bold
+}
+.result{
+background:#02070e;padding:15px;
+border:1px solid #087ca7;border-radius:10px;
+white-space:pre-wrap;overflow-wrap:anywhere;
+font-family:monospace;font-size:12px;
+min-height:120px;color:#00ff9d
+}
+p{color:#a8bed2;font-size:13px;line-height:1.6}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+<h1>🛡️ FELLAS DIGITAL SHIELD</h1>
+<div class="subtitle">GLOBAL PRIVACY & SECURITY DEFENCE</div>
+<div class="status">
+SHIELD ENGINE: <span id="status">CHECKING...</span>
+</div>
+</header>
+
+<div class="panel">
+<h2>🌐 IP & NETWORK PRIVACY</h2>
+<p>Inspect local network interfaces and DNS configuration.</p>
+<button onclick="audit('network')">INSPECT NETWORK</button>
+</div>
+
+<div class="panel">
+<h2>🔐 API SECURITY</h2>
+<p>Inspect project files for accidentally exposed API keys and credentials. Secret values are never displayed.</p>
+<button onclick="audit('secrets')">SCAN API EXPOSURE</button>
+</div>
+
+<div class="panel">
+<h2>📁 FILE PROTECTION</h2>
+<p>Review important project files and their permissions.</p>
+<button onclick="audit('files')">INSPECT FILE SECURITY</button>
+</div>
+
+<div class="panel">
+<h2>⚡ FULL SECURITY AUDIT</h2>
+<p>Run all available local privacy and security checks.</p>
+<button onclick="audit('all')">ACTIVATE DIGITAL SHIELD</button>
+</div>
+
+<div class="panel">
+<h2>LIVE SECURITY REPORT</h2>
+<div class="result" id="output">FELLAS DIGITAL SHIELD READY.</div>
+</div>
+
+<button onclick="location.href='fellas_dashboard.html'">
+BACK TO FELLAS DASHBOARD
+</button>
+
+</div>
+
+<script>
+const API="http://127.0.0.1:8766";
+
+async function check(){
+try{
+const r=await fetch(API+"/status");
+const d=await r.json();
+document.getElementById("status").textContent=d.status;
+}catch(e){
+document.getElementById("status").textContent="OFFLINE";
+}
+}
+
+async function audit(type){
+const out=document.getElementById("output");
+out.textContent="FELLAS SECURITY SCAN RUNNING...";
+
+try{
+const r=await fetch(API+"/audit",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({type:type})
+});
+const d=await r.json();
+out.textContent=JSON.stringify(d,null,2);
+}catch(e){
+out.textContent="ENGINE CONNECTION FAILED. START THE SHIELD ENGINE.";
+}
+}
+
+check();
+setInterval(check,5000);
+</script>
+</body>
+</html>

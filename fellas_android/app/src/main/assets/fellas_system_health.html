@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FELLAS SYSTEM HEALTH</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+background:#050914;
+color:#eaf2ff;
+font-family:Arial,sans-serif;
+padding:18px;
+}
+h1{color:#00e5ff}
+.card{
+background:#101b30;
+border:1px solid #17466b;
+padding:18px;
+border-radius:12px;
+margin:14px 0;
+}
+.value{
+font-size:25px;
+color:#00ff91;
+margin-top:10px;
+}
+button{
+background:#00bcd4;
+padding:12px;
+border:0;
+border-radius:7px;
+font-weight:bold;
+margin:5px;
+}
+.event{
+padding:10px;
+border-bottom:1px solid #24354c;
+}
+
+/* FELLAS CYBERLAB 2.0 — SYSTEM HEALTH ROYAL EDITION */
+body {
+    margin:0;
+    padding:20px;
+    min-height:100vh;
+    background:radial-gradient(circle at top,#102442,#050914 65%);
+    color:#eaf2ff;
+    font-family:Arial,sans-serif;
+}
+h1 {
+    color:#e8c66a;
+    letter-spacing:2px;
+    text-align:center;
+    text-shadow:0 0 15px #b58a35;
+}
+body > p {
+    text-align:center;
+    color:#00c8ff;
+    letter-spacing:3px;
+    font-size:11px;
+    margin-bottom:28px;
+}
+.card {
+    background:linear-gradient(145deg,#142943,#091423);
+    border:1px solid #a98235;
+    padding:20px;
+    border-radius:15px;
+    margin:15px 0;
+    box-shadow:0 7px 22px rgba(0,0,0,.3);
+}
+.card h3 {
+    color:#e8c66a;
+    font-size:13px;
+    letter-spacing:1.5px;
+}
+.value {
+    font-size:24px;
+    color:#00ffad;
+    margin-top:12px;
+    font-weight:bold;
+    overflow-wrap:anywhere;
+}
+.event {
+    padding:12px;
+    border-bottom:1px solid #29415c;
+    color:#b9cde2;
+    font-size:13px;
+}
+button {
+    background:linear-gradient(135deg,#e8c66a,#a87927);
+    color:#07111f;
+    padding:14px 18px;
+    border:1px solid #ffe5a0;
+    border-radius:9px;
+    font-weight:900;
+    margin:6px 3px;
+    cursor:pointer;
+}
+button:active {
+    transform:scale(.97);
+}
+button:focus-visible {
+    outline:3px solid #00c8ff;
+    outline-offset:3px;
+}
+#events {
+    max-height:260px;
+    overflow-y:auto;
+}
+@media(min-width:700px) {
+    body {max-width:850px;margin:auto;}
+    .card {padding:24px;}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>FELLAS CYBERLAB</h1>
+<p>SYSTEM HEALTH MONITOR V2</p>
+
+<div class="card">
+<h3>MONITOR STATUS</h3>
+<div class="value" id="status">STARTING</div>
+</div>
+
+<div class="card">
+<h3>LOCAL SERVER</h3>
+<div class="value" id="server">CHECKING</div>
+</div>
+
+<div class="card">
+<h3>INTERNET CONNECTIVITY</h3>
+<div class="value" id="internet">CHECKING</div>
+</div>
+
+<div class="card">
+<h3>BROWSER STATUS</h3>
+<div class="value" id="browser">CHECKING</div>
+</div>
+
+<div class="card">
+<h3>SESSION UPTIME</h3>
+<div class="value" id="uptime">00:00:00</div>
+</div>
+
+<div class="card">
+<h3>HEALTH EVENTS</h3>
+<div id="events">Waiting for checks...</div>
+</div>
+
+<button onclick="runChecks()">RUN HEALTH CHECK</button>
+<button onclick="clearEvents()">CLEAR EVENTS</button>
+
+<script>
+let start=Date.now();
+
+function log(message){
+let box=document.getElementById("events");
+
+if(box.textContent==="Waiting for checks...")
+box.innerHTML="";
+
+let item=document.createElement("div");
+item.className="event";
+item.textContent=new Date().toLocaleTimeString()+" — "+message;
+box.prepend(item);
+
+while(box.children.length>40){
+box.removeChild(box.lastChild);
+}
+}
+
+function uptime(){
+let t=Math.floor((Date.now()-start)/1000);
+let h=String(Math.floor(t/3600)).padStart(2,"0");
+let m=String(Math.floor(t%3600/60)).padStart(2,"0");
+let s=String(t%60).padStart(2,"0");
+
+document.getElementById("uptime").textContent=
+h+":"+m+":"+s;
+}
+
+async function runChecks(){
+
+let status=document.getElementById("status");
+status.textContent="CHECKING";
+
+let local=document.getElementById("server");
+
+try{
+let response=await fetch("/",{cache:"no-store"});
+local.textContent=response.ok?"ONLINE":"ERROR";
+log("Local server check completed");
+}catch(e){
+local.textContent="UNAVAILABLE";
+log("Local server unavailable");
+}
+
+let net=navigator.onLine;
+document.getElementById("internet").textContent=
+net?"NETWORK AVAILABLE":"NETWORK OFFLINE";
+
+document.getElementById("browser").textContent=
+navigator.userAgent.includes("Chrome")?"CHROME DETECTED":"BROWSER ACTIVE";
+
+status.textContent="MONITOR ACTIVE";
+log("System health check completed");
+}
+
+function clearEvents(){
+document.getElementById("events").innerHTML="";
+log("Event history cleared");
+}
+
+setInterval(uptime,1000);
+setInterval(runChecks,15000);
+
+uptime();
+runChecks();
+</script>
+
+</body>
+</html>

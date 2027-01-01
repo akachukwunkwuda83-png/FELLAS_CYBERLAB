@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FELLAS SYSTEM MONITOR</title>
+
+<style>
+body {
+    background:#050914;
+    color:#eaf2ff;
+    font-family:Arial,sans-serif;
+    padding:20px;
+}
+h1 {color:#00e5ff;}
+.card {
+    background:#101b30;
+    border:1px solid #17466b;
+    border-radius:12px;
+    padding:18px;
+    margin:15px 0;
+}
+.status {font-weight:bold;}
+.online {color:#00ff91;}
+.offline {color:#ff5252;}
+button {
+    background:#00bcd4;
+    border:0;
+    padding:12px 20px;
+    border-radius:8px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>FELLAS CYBERLAB</h1>
+<p>GLOBAL SYSTEM MONITOR</p>
+
+<div class="card">
+<h3>WEBSITE</h3>
+<p id="website" class="status">Checking...</p>
+</div>
+
+<div class="card">
+<h3>EXECUTOR</h3>
+<p id="executor" class="status">Checking...</p>
+</div>
+
+<div class="card">
+<h3>DIGITAL SHIELD</h3>
+<p id="shield" class="status">Checking...</p>
+</div>
+
+<div class="card">
+<h3>LAST SYSTEM CHECK</h3>
+<p id="time">Waiting...</p>
+</div>
+
+<button onclick="checkServices()">REFRESH STATUS</button>
+
+<script>
+async function check(url,id) {
+    const el=document.getElementById(id);
+
+    try {
+        const response=await fetch(url,{cache:"no-store"});
+
+        if(response.ok) {
+            el.textContent="ONLINE";
+            el.className="status online";
+        } else {
+            el.textContent="OFFLINE";
+            el.className="status offline";
+        }
+    } catch {
+        el.textContent="OFFLINE";
+        el.className="status offline";
+    }
+}
+
+async function checkServices() {
+    await Promise.all([
+        check("/","website"),
+        check("http://127.0.0.1:8765/status","executor"),
+        check("http://127.0.0.1:8766/status","shield")
+    ]);
+
+    document.getElementById("time").textContent=
+        new Date().toLocaleString();
+}
+
+checkServices();
+setInterval(checkServices,10000);
+</script>
+
+</body>
+</html>

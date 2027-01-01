@@ -1,1 +1,27 @@
 __pycache__/
+
+# FELLAS private runtime files
+.fellas_server.pid
+*.log
+__pycache__/
+
+# FELLAS private security engines
+fellas_executor_server.py
+fellas_executor_server_backup.py
+fellas_shield_engine.py
+
+# FELLAS local control scripts
+fellas_control.sh
+fellas_startup.sh
+
+# FELLAS backup files
+*_backup.*
+
+# FELLAS Android temporary files
+.gradle/
+**/.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+fellas_android/fellas_build_log.txt

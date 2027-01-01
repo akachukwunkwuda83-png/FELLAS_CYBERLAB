@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>FELLAS ONE-TAP EXECUTOR</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:#050914;
+color:#e8f3ff;
+font-family:Arial,sans-serif;
+padding:20px;
+}
+
+.container{
+max-width:750px;
+margin:auto;
+}
+
+header{
+padding:22px;
+background:linear-gradient(135deg,#102d48,#080d1b);
+border:1px solid #087ca7;
+border-radius:15px;
+}
+
+h1{color:#00c8ff;font-size:23px}
+
+.subtitle{
+color:#829bb5;
+font-size:11px;
+letter-spacing:2px;
+}
+
+.status{
+margin-top:18px;
+padding:13px;
+background:#071522;
+border-radius:10px;
+border:1px solid #087c69;
+}
+
+.online{color:#00ff9d}
+
+.section{
+margin-top:25px;
+color:#00c8ff;
+letter-spacing:2px;
+font-size:13px;
+}
+
+.card{
+background:#101a2a;
+border:1px solid #1b3852;
+padding:17px;
+margin-top:13px;
+border-radius:12px;
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:10px;
+border:1px solid #008fc5;
+border-radius:9px;
+background:#073354;
+color:white;
+font-weight:bold;
+}
+
+button:active{background:#087ca7}
+
+#output{
+background:#02070e;
+border:1px solid #087ca7;
+padding:17px;
+border-radius:12px;
+min-height:180px;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+color:#00ff9d;
+font-family:monospace;
+font-size:12px;
+margin-top:15px;
+}
+
+#history{
+color:#829bb5;
+font-size:12px;
+line-height:2;
+}
+
+.back{
+background:#10202e;
+}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+<h1>⚡ FELLAS ONE-TAP EXECUTOR</h1>
+<div class="subtitle">GLOBAL SECURITY OPERATIONS</div>
+
+<div class="status">
+ENGINE STATUS:
+<strong id="engineStatus" class="online">CHECKING...</strong>
+</div>
+</header>
+
+<div class="section">AVAILABLE COMMANDS</div>
+
+<div class="card">
+<h3>🐍 PYTHON VERSION</h3>
+<p>Check the installed Python version.</p>
+<button onclick="execute('PYTHON VERSION')">EXECUTE</button>
+</div>
+
+<div class="card">
+<h3>💻 SYSTEM INFORMATION</h3>
+<p>Inspect local system information.</p>
+<button onclick="execute('SYSTEM INFORMATION')">EXECUTE</button>
+</div>
+
+<div class="card">
+<h3>💾 DISK SPACE</h3>
+<p>Inspect available storage.</p>
+<button onclick="execute('DISK SPACE')">EXECUTE</button>
+</div>
+
+<div class="card">
+<h3>📊 RUNNING PROCESSES</h3>
+<p>Review local running processes.</p>
+<button onclick="execute('RUNNING PROCESSES')">EXECUTE</button>
+</div>
+
+<div class="card">
+<h3>🌐 NETWORK INTERFACES</h3>
+<p>Inspect your device's network interfaces.</p>
+<button onclick="execute('NETWORK INTERFACES')">EXECUTE</button>
+</div>
+
+<div class="card">
+<h3>🔌 LOCAL CONNECTIVITY</h3>
+<p>Test connectivity on your own device.</p>
+<button onclick="execute('LOCAL CONNECTIVITY')">EXECUTE</button>
+</div>
+
+
+<div class="card">
+<h3>🛡️ FULL SYSTEM AUDIT</h3>
+<p>Run all available local diagnostic checks.</p>
+<button onclick="executeAudit()">START FULL AUDIT</button>
+</div>
+
+<div class="section">LIVE TERMINAL</div>
+
+<div id="output">FELLAS EXECUTOR READY.
+Waiting for command...</div>
+
+<div class="section">EXECUTION HISTORY</div>
+<div class="card" id="history">No commands executed.</div>
+
+<button class="back" onclick="location.href='fellas_dashboard.html'">
+BACK TO DASHBOARD
+</button>
+
+</div>
+
+<script>
+
+const API = "http://127.0.0.1:8765";
+
+async function checkEngine(){
+
+try{
+
+const response = await fetch(API + "/status");
+const data = await response.json();
+
+document.getElementById("engineStatus").textContent =
+data.status;
+
+}catch(error){
+
+document.getElementById("engineStatus").textContent =
+"OFFLINE — START PYTHON ENGINE";
+
+}
+
+}
+
+
+async function executeAudit(){
+
+const output = document.getElementById("output");
+
+output.textContent = "FELLAS FULL SYSTEM AUDIT STARTED...";
+
+try{
+
+const response = await fetch(API + "/audit", {
+method:"POST"
+});
+
+const data = await response.json();
+
+output.textContent =
+"FELLAS CYBERLAB GLOBAL\n"+
+"FULL SYSTEM AUDIT\n"+
+"STATUS: "+data.audit+"\n\n"+
+Object.entries(data.results).map(([name,result]) =>
+"===== "+name+" =====\n"+
+"STATUS: "+result.status+"\n"+
+result.output
+).join("\n\n");
+
+}catch(error){
+
+output.textContent = "AUDIT FAILED: "+error.message;
+
+}
+
+}
+
+async function execute(command){
+
+const output = document.getElementById("output");
+
+output.textContent = "EXECUTING: " + command + "\nPLEASE WAIT...";
+
+try{
+
+const response = await fetch(API + "/execute",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+command:command
+})
+
+});
+
+const data = await response.json();
+
+output.textContent =
+"FELLAS CYBERLAB GLOBAL\n"+
+"COMMAND: "+command+"\n"+
+"STATUS: "+data.status+"\n\n"+
+(data.output || data.error || "No output");
+
+const history = document.getElementById("history");
+
+if(history.textContent === "No commands executed."){
+history.textContent = "";
+}
+
+history.innerHTML =
+"<div>"+new Date().toLocaleTimeString()+
+" — "+command+"</div>" + history.innerHTML;
+
+}catch(error){
+
+output.textContent =
+"EXECUTION FAILED\n"+
+"Ensure the FELLAS Python engine is running.";
+
+}
+
+}
+
+checkEngine();
+setInterval(checkEngine,5000);
+
+</script>
+
+</body>
+</html>

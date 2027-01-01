@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FELLAS Security Log Analyser</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+  background: #080d18;
+  color: white;
+  font-family: Arial;
+  padding: 20px;
+}
+h2 { color: #00bfff; text-align: center; }
+.card {
+  background: #141e30;
+  padding: 18px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+textarea {
+  width: 100%;
+  height: 150px;
+  background: #080d18;
+  color: white;
+  border: 1px solid #087ca7;
+  border-radius: 8px;
+  padding: 8px;
+  box-sizing: border-box;
+}
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  background: #007ca8;
+  color: white;
+  border: none;
+  border-radius: 8px;
+}
+.result { line-height: 1.8; }
+</style>
+</head
+cat > fellas_log_analyser.html <<'EOF'
+<!DOCTYPE html>
+<html>
+<head>
+<title>FELLAS Security Log Analyser</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+  background: #080d18;
+  color: white;
+  font-family: Arial;
+  padding: 20px;
+}
+h2 { color: #00bfff; text-align: center; }
+.card {
+  background: #141e30;
+  padding: 18px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+textarea {
+  width: 100%;
+  height: 150px;
+  background: #080d18;
+  color: white;
+  border: 1px solid #087ca7;
+  border-radius: 8px;
+  padding: 8px;
+  box-sizing: border-box;
+}
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  background: #007ca8;
+  color: white;
+  border: none;
+  border-radius: 8px;
+}
+.result { line-height: 1.8; }
+</style>
+</head>
+<body>
+<h2>FELLAS CYBERLAB</h2>
+<div class="card">
+<h3>Security Log Analyser</h3>
+<p>Paste sample security logs below:</p>
+<textarea id="logs" placeholder="Example: LOGIN SUCCESS user1"></textarea>
+<button onclick="analyse()">Analyse Logs</button>
+<div class="result" id="result">Waiting for logs...</div>
+</div>
+<script>
+function analyse() {
+  const logs = document.getElementById("logs").value;
+  const lines = logs.split(/\r?\n/).filter(x => x.trim());
+  const successful = lines.filter(x => /login success/i.test(x)).length;
+  const failed = lines.filter(x => /login failed/i.test(x)).length;
+  const unusual = lines.filter(x => /warning|suspicious|blocked/i.test(x)).length;
+
+  document.getElementById("result").innerHTML =
+    "<h3>FELLAS Security Report</h3>" +
+    "Total entries: " + lines.length + "<br>" +
+    "Successful logins: " + successful + "<br>" +
+    "Failed logins: " + failed + "<br>" +
+    "Warning entries: " + unusual;
+}
+</script>
+</body>
+</html>

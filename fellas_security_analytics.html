@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FELLAS SECURITY ANALYTICS V2</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+background:#050914;
+color:#eaf2ff;
+font-family:Arial,sans-serif;
+padding:18px;
+}
+h1{color:#00e5ff}
+.card{
+background:#101b30;
+border:1px solid #17466b;
+padding:18px;
+border-radius:12px;
+margin:14px 0;
+}
+.value{
+font-size:27px;
+color:#00ff91;
+margin-top:10px;
+}
+button{
+background:#00bcd4;
+color:#001018;
+padding:12px;
+border:0;
+border-radius:7px;
+font-weight:bold;
+margin:5px;
+}
+.event{
+padding:10px;
+border-bottom:1px solid #24354c;
+font-size:13px;
+}
+.online{color:#00ff91}
+.warning{color:#ffcc00}
+.danger{color:#ff5555}
+</style>
+</head>
+
+<body>
+
+<h1>FELLAS CYBERLAB</h1>
+<p>SECURITY ANALYTICS V2</p>
+
+<div class="card">
+<h3>MONITOR STATUS</h3>
+<div class="value online" id="status">INITIALIZING</div>
+</div>
+
+<div class="card">
+<h3>TOTAL CHECKS</h3>
+<div class="value" id="checks">0</div>
+</div>
+
+<div class="card">
+<h3>SERVICE FAILURES</h3>
+<div class="value danger" id="failures">0</div>
+</div>
+
+<div class="card">
+<h3>SESSION UPTIME</h3>
+<div class="value" id="uptime">00:00:00</div>
+</div>
+
+<div class="card">
+<h3>BROWSER MEMORY</h3>
+<div class="value" id="memory">NOT AVAILABLE</div>
+</div>
+
+<div class="card">
+<h3>SERVICE HEALTH</h3>
+<div id="services">Waiting for checks...</div>
+</div>
+
+<div class="card">
+<h3>SECURITY EVENT LOG</h3>
+<div id="events">Waiting for events...</div>
+</div>
+
+<button onclick="runCheck()">RUN SYSTEM CHECK</button>
+<button onclick="clearLogs()">CLEAR LOGS</button>
+
+<script>
+let checks=0;
+let failures=0;
+let start=Date.now();
+
+function logEvent(message,type="online"){
+let box=document.getElementById("events");
+
+if(box.textContent==="Waiting for events...")
+box.innerHTML="";
+
+let item=document.createElement("div");
+item.className="event "+type;
+item.textContent=new Date().toLocaleTimeString()+" — "+message;
+
+box.prepend(item);
+
+while(box.children.length>50){
+box.removeChild(box.lastChild);
+}
+}
+
+function updateUptime(){
+let seconds=Math.floor((Date.now()-start)/1000);
+
+let h=String(Math.floor(seconds/3600)).padStart(2,"0");
+let m=String(Math.floor(seconds%3600/60)).padStart(2,"0");
+let s=String(seconds%60).padStart(2,"0");
+
+document.getElementById("uptime").textContent=
+h+":"+m+":"+s;
+}
+
+function updateMemory(){
+if(performance.memory){
+let used=performance.memory.usedJSHeapSize/1048576;
+document.getElementById("memory").textContent=
+used.toFixed(1)+" MB";
+}else{
+document.getElementById("memory").textContent=
+"NOT SUPPORTED";
+}
+}
+
+async function testService(name,url){
+try{
+let response=await fetch(url,{
+cache:"no-store",
+signal:AbortSignal.timeout(4000)
+});
+
+if(!response.ok)throw new Error();
+
+logEvent(name+" ONLINE","online");
+return {name,ok:true};
+
+}catch(error){
+logEvent(name+" UNREACHABLE","warning");
+return {name,ok:false};
+}
+}
+
+async function runCheck(){
+
+let status=document.getElementById("status");
+status.textContent="CHECKING...";
+
+let results=await Promise.all([
+testService("WEBSITE","/"),
+testService("EXECUTOR","http://127.0.0.1:8765/status"),
+testService("DIGITAL SHIELD","http://127.0.0.1:8766/status")
+]);
+
+checks++;
+failures+=results.filter(x=>!x.ok).length;
+
+document.getElementById("checks").textContent=checks;
+document.getElementById("failures").textContent=failures;
+
+let serviceBox=document.getElementById("services");
+serviceBox.innerHTML="";
+
+results.forEach(result=>{
+let row=document.createElement("div");
+row.className="event "+(result.ok?"online":"warning");
+row.textContent=result.name+": "+(result.ok?"ONLINE":"UNREACHABLE");
+serviceBox.appendChild(row);
+});
+
+status.textContent=results.every(x=>x.ok)
+?"ALL SERVICES ONLINE":"ATTENTION REQUIRED";
+
+status.className="value "+(results.every(x=>x.ok)?"online":"warning");
+
+updateMemory();
+}
+
+function clearLogs(){
+document.getElementById("events").innerHTML="";
+logEvent("ACTIVITY LOG CLEARED","warning");
+}
+
+setInterval(updateUptime,1000);
+setInterval(runCheck,15000);
+
+updateUptime();
+updateMemory();
+runCheck();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FELLAS NETWORK DEFENDER</title>
+<style>
+*{box-sizing:border-box}
+body{background:#050914;color:#eaf2ff;font-family:Arial;padding:18px}
+h1{color:#00e5ff}
+.card{background:#101b30;border:1px solid #17466b;padding:18px;border-radius:12px;margin:14px 0}
+.value{font-size:23px;color:#00ff91;overflow-wrap:anywhere}
+button{background:#00bcd4;padding:12px;border:0;border-radius:7px;font-weight:bold;margin:5px}
+.event{padding:10px;border-bottom:1px solid #24354c;font-size:13px}
+</style>
+</head>
+<body>
+
+<h1>FELLAS CYBERLAB</h1>
+<p>IP & NETWORK DEFENDER</p>
+
+<div class="card">
+<h3>NETWORK STATUS</h3>
+<div class="value" id="status">INITIALIZING</div>
+</div>
+
+<div class="card">
+<h3>PUBLIC IP INFORMATION</h3>
+<div class="value" id="ip">NOT CHECKED</div>
+<p id="ipnote">IP lookup requires an external provider.</p>
+</div>
+
+<div class="card">
+<h3>INTERNET CONNECTIVITY</h3>
+<div class="value" id="internet">CHECKING</div>
+</div>
+
+<div class="card">
+<h3>SECURE CONNECTION</h3>
+<div class="value" id="https">CHECKING</div>
+</div>
+
+<div class="card">
+<h3>NETWORK EVENTS</h3>
+<div id="events">Waiting for events...</div>
+</div>
+
+<button onclick="runCheck()">RUN NETWORK CHECK</button>
+<button onclick="clearLogs()">CLEAR LOGS</button>
+
+<script>
+function log(message){
+const box=document.getElementById("events");
+if(box.textContent==="Waiting for events...")box.innerHTML="";
+const item=document.createElement("div");
+item.className="event";
+item.textContent=new Date().toLocaleTimeString()+" — "+message;
+box.prepend(item);
+while(box.children.length>40)box.lastChild.remove();
+}
+
+async function runCheck(){
+document.getElementById("status").textContent="CHECKING";
+
+const online=navigator.onLine;
+document.getElementById("internet").textContent=
+online?"NETWORK AVAILABLE":"NETWORK OFFLINE";
+
+document.getElementById("https").textContent=
+location.protocol==="https:"?"HTTPS ACTIVE":"LOCAL HTTP SESSION";
+
+try{
+const start=performance.now();
+const response=await fetch("/",{cache:"no-store"});
+const elapsed=Math.round(performance.now()-start);
+
+document.getElementById("status").textContent=
+response.ok?"LOCAL SERVER ONLINE":"SERVER ERROR";
+
+log("Local server responded in "+elapsed+" ms");
+}catch(error){
+document.getElementById("status").textContent="SERVER UNAVAILABLE";
+log("Local server check failed");
+}
+
+log(online?"Network connection available":"Network connection unavailable");
+}
+
+async function lookupIP(){
+try{
+const response=await fetch("https://api.ipify.org?format=json",{
+signal:AbortSignal.timeout(6000)
+});
+if(!response.ok)throw new Error();
+const data=await response.json();
+document.getElementById("ip").textContent=data.ip;
+document.getElementById("ipnote").textContent="Public IP reported by external provider.";
+log("Public IP lookup completed");
+}catch(error){
+document.getElementById("ip").textContent="UNAVAILABLE";
+document.getElementById("ipnote").textContent="Provider unavailable or request blocked.";
+}
+}
+
+function clearLogs(){
+document.getElementById("events").innerHTML="";
+log("Network event history cleared");
+}
+
+runCheck();
+lookupIP();
+setInterval(runCheck,15000);
+</script>
+
+</body>
+</html>

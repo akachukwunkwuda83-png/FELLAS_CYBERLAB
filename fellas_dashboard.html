@@ -1,122 +1,596 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>FELLAS CYBERLAB</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#050914">
+<title>FELLAS CYBERLAB GLOBAL</title>
 
 <style>
+* { box-sizing:border-box; }
+
 body {
-    background: #080d18;
-    color: white;
-    font-family: Arial, sans-serif;
-    text-align: center;
-    padding: 20px;
+    margin:0;
+    background:#050914;
+    color:#e8f3ff;
+    font-family:Arial,sans-serif;
+    min-height:100vh;
 }
-h1 { color: #00bfff; }
+
+header {
+    padding:25px 20px;
+    background:linear-gradient(135deg,#071a32,#080d1b);
+    border-bottom:1px solid #087ca7;
+}
+
+.logo {
+    font-size:27px;
+    font-weight:900;
+    color:#00c8ff;
+    letter-spacing:2px;
+}
+
+.subtitle {
+    color:#829bb5;
+    font-size:11px;
+    letter-spacing:3px;
+    margin-top:7px;
+}
+
+.status {
+    margin-top:20px;
+    background:#0b1b28;
+    border:1px solid #087c69;
+    padding:15px;
+    border-radius:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.online { color:#00ff9d; font-size:12px; }
+
+main { padding:20px; padding-bottom:95px; }
+
+.section-title {
+    color:#00c8ff;
+    font-size:13px;
+    letter-spacing:2px;
+    margin:25px 0 15px;
+}
+
+.guard {
+    background:linear-gradient(135deg,#102d48,#091522);
+    border:1px solid #087ca7;
+    border-radius:16px;
+    padding:22px;
+}
+
+.guard h2 { color:#00c8ff; }
+
+.guard p {
+    color:#a8bed2;
+    font-size:13px;
+    line-height:1.6;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:13px;
+}
 
 .card {
-    background: #141e30;
-    padding: 22px;
-    margin: 15px 0;
-    border-radius: 12px;
-    border: 1px solid #087ca7;
+    background:#101a2a;
+    border:1px solid #1b3852;
+    border-radius:14px;
+    padding:18px 12px;
+    min-height:130px;
+}
+
+.icon { font-size:27px; }
+
+.card h3 {
+    font-size:13px;
+    margin:12px 0 6px;
+}
+
+.card p {
+    color:#849bb5;
+    font-size:11px;
+    line-height:1.5;
 }
 
 button {
-    background: #007ca8;
-    color: white;
-    border: none;
-    padding: 13px;
-    border-radius: 8px;
-    width: 100%;
-    font-size: 16px;
-    cursor: pointer;
+    width:100%;
+    padding:13px;
+    margin-top:10px;
+    border:1px solid #008fc5;
+    border-radius:9px;
+    background:#073354;
+    color:#fff;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:active { background:#087ca7; }
+
+#notice {
+    display:none;
+    background:#211b10;
+    border:1px solid #ffb52e;
+    padding:18px;
+    margin-top:20px;
+    border-radius:12px;
+}
+
+#notice h3 { color:#ffb52e; }
+
+footer {
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:#080f1d;
+    border-top:1px solid #173650;
+    display:flex;
+    justify-content:space-around;
+    padding:14px 5px;
+    color:#00c8ff;
+    font-size:11px;
+}
+
+footer span { text-align:center; }
+
+@media(min-width:700px) {
+    main { max-width:850px; margin:auto; }
+    .grid { grid-template-columns:repeat(3,1fr); }
+}
+
+.command-panel {
+    margin:22px 0;
+    padding:22px;
+    border:1px solid #087ca7;
+    border-radius:16px;
+    background:linear-gradient(135deg,#102d48,#080d1b);
+}
+.command-panel h2 {color:#00c8ff;margin:10px 0;}
+.command-panel p {color:#a8bed2;font-size:13px;}
+.command-panel small {color:#829bb5;font-size:10px;letter-spacing:2px;}
+.command-stats {
+    display:flex;
+    gap:15px;
+    margin-top:20px;
+}
+.command-stats div {
+    flex:1;
+    padding:13px;
+    background:#071522;
+    border:1px solid #1b3852;
+    border-radius:10px;
+}
+.command-stats strong {
+    display:block;
+    color:#00ff9d;
+    font-size:19px;
+    margin-bottom:7px;
+}
+.tool-search {margin:20px 0;}
+.tool-search input {
+    width:100%;
+    padding:15px;
+    border-radius:10px;
+    border:1px solid #087ca7;
+    background:#101a2a;
+    color:white;
+    font-size:14px;
+}
+.card {transition:transform .2s,border-color .2s;}
+.card:active {transform:scale(.98);border-color:#00c8ff;}
+\n
+/* FELLAS CYBERLAB 2.0 — ROYAL EDITION */
+
+body {
+    background:
+        radial-gradient(ellipse at top, #10294a 0%, transparent 48%),
+        linear-gradient(145deg,#050914,#081426 55%,#050914);
+    color:#edf6ff;
+}
+
+header {
+    background:linear-gradient(135deg,#101d35,#07101e 70%,#17243a);
+    border-bottom:2px solid #c5a04b;
+    box-shadow:0 8px 30px #0008;
+}
+
+.logo {
+    color:#e6bd62;
+    font-size:30px;
+    letter-spacing:3px;
+    text-shadow:0 0 18px #c5a04b55;
+}
+
+.subtitle {
+    color:#69dfff;
+}
+
+.status {
+    background:linear-gradient(110deg,#101e30,#0a1928);
+    border:1px solid #b99445;
+    box-shadow:inset 0 0 18px #c5a04b0c;
+}
+
+.online {
+    text-shadow:0 0 10px #00ff9d77;
+}
+
+.section-title {
+    color:#e6bd62;
+    font-weight:800;
+    border-left:3px solid #00c8ff;
+    padding-left:12px;
+}
+
+.guard,.command-panel {
+    background:linear-gradient(135deg,#142c48,#091523);
+    border:1px solid #b99445;
+    box-shadow:0 10px 28px #0005;
+}
+
+.guard h2,.command-panel h2 {
+    color:#e6bd62;
+}
+
+.card {
+    background:linear-gradient(145deg,#14243a,#0a1422);
+    border:1px solid #245276;
+    border-radius:16px;
+    box-shadow:0 7px 18px #0004;
+    transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+
+.card h3 {
+    color:#e8c66e;
+}
+
+.card p {
+    color:#a8bdd2;
+}
+
+.card:active {
+    transform:scale(.98);
+    border-color:#00c8ff;
+}
+
+button {
+    background:linear-gradient(110deg,#123e60,#07577c);
+    border:1px solid #00c8ff;
+    color:#fff;
+    border-radius:10px;
+    transition:filter .2s,transform .2s;
 }
 
 button:active {
-    background: #005577;
+    background:linear-gradient(110deg,#b99445,#e6bd62);
+    color:#07111f;
+    transform:scale(.98);
 }
 
-#maintenance {
-    display: none;
-    background: #201c12;
-    border: 1px solid #ffb000;
-    border-radius: 12px;
-    padding: 20px;
-    margin: 20px 0;
+.tool-search input {
+    background:#0d1b2c;
+    border:1px solid #b99445;
+    outline:none;
 }
 
-#maintenance h2 {
-    color: #ffb000;
+.tool-search input:focus {
+    border-color:#00c8ff;
+    box-shadow:0 0 12px #00c8ff44;
 }
+
+.command-stats div {
+    background:#0a1727;
+    border:1px solid #31516a;
+}
+
+.command-stats strong {
+    color:#e6bd62;
+}
+
+#notice {
+    background:#211b10;
+    border:1px solid #e6bd62;
+}
+
+footer {
+    background:#070e1a;
+    border-top:1px solid #b99445;
+    color:#e6bd62;
+    backdrop-filter:blur(12px);
+    padding-bottom:calc(14px + env(safe-area-inset-bottom));
+}
+
+a:focus-visible,button:focus-visible,input:focus-visible {
+    outline:2px solid #00c8ff;
+    outline-offset:3px;
+}
+
+@media(min-width:700px) {
+    .card:hover {
+        transform:translateY(-4px);
+        border-color:#e6bd62;
+        box-shadow:0 12px 25px #0006;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation:none!important;
+        transition:none!important;
+        scroll-behavior:auto!important;
+    }
+}
+
 </style>
 </head>
 
 <body>
 
-<h1>FELLAS CYBERLAB</h1>
-<p>Your Personal Security Learning Hub</p>
+<header>
+    <div class="logo">FELLAS CYBERLAB</div>
+    <div class="subtitle">GLOBAL SECURITY OPERATIONS | BY FELLAS</div>
+    <p style="color:#8ba9c7;font-size:13px;">WELCOME TO THE GLOBAL DIGITAL SECURITY COMMUNITY</p>
 
-<div id="maintenance" role="status" aria-live="polite">
-    <h2 id="noticeTitle">UNDER MAINTENANCE</h2>
-    <p>This feature is currently being worked on.</p>
-    <p><strong>Notice from the Developer: FELLAS.</strong></p>
-    <p>Please check back soon. Thank you for your patience.</p>
-    <button onclick="closeNotice()">Close Notice</button>
+    <div class="status">
+        <div>
+            <strong>SYSTEM STATUS</strong><br>
+            <small>FELLAS DEFENCE INTERFACE</small>
+        </div>
+        <span class="online">● READY</span>
+    </div>
+</header>
+
+<main>
+
+<div class="guard">
+    <h2>🛡️ INTRUSION GUARD</h2>
+    <p>Your defensive security centre. Review security information and learn how to protect your device.</p>
+    <button onclick="location.href='fellas_intrusion_guard.html'">OPEN SECURITY CENTRE</button>
+</div>
+
+
+<div class="command-panel">
+    <div>
+        <small>FELLAS COMMAND CENTRE</small>
+        <h2>GLOBAL OPERATIONS</h2>
+        <p>Security tools and digital defence resources.</p>
+    </div>
+    <div class="command-stats">
+        <div><strong id="toolCount">11</strong><small>AVAILABLE TOOLS</small></div>
+        <div><strong id="liveClock">--:--:--</strong><small>LOCAL TIME</small></div>
+    </div>
+</div>
+
+
+<div class="card">
+    <div class="icon">📡</div>
+    <h3>FELLAS SYSTEM MONITOR</h3>
+    <p>Monitor website and security service availability.</p>
+    <button onclick="location.href='fellas_system_health.html'">
+        OPEN SYSTEM MONITOR
+    </button>
+</div>
+
+
+<div class="card">
+    <div class="icon">📊</div>
+    <h3>FELLAS SECURITY ANALYTICS</h3>
+    <p>Live service monitoring and security activity history.</p>
+    <button onclick="location.href='fellas_security_analytics.html'">
+        OPEN ANALYTICS
+    </button>
+</div>
+
+<div class="tool-search">
+    <input id="toolSearch" type="search"
+    placeholder="Search Fellas security tools..."
+    aria-label="Search security tools">
+</div>
+\n<div class="section-title">SECURITY OPERATIONS</div>
+
+<div class="grid">
+<div class="card">
+<div class="icon">⚔️</div>
+<h3>FELLAS OFFENSIVE RECON</h3>
+<p>Authorized reconnaissance and security assessment.</p>
+<button onclick="location.href='fellas_offensive_recon.html'">LAUNCH RECON</button>
 </div>
 
 <div class="card">
-    <h3>Network Diagnostics</h3>
-    <button onclick="showNotice('Network Diagnostics')">Open Tool</button>
+<div class="icon">🛡️</div>
+<h3>FELLAS DIGITAL SHIELD</h3>
+<p>Local network and API security checks.</p>
+<button onclick="location.href='fellas_digital_shield.html'">ACTIVATE SHIELD</button>
 </div>
 
 <div class="card">
-    <h3>Password Analyser</h3>
-    <button onclick="showNotice('Password Analyser')">Open Tool</button>
+<div class="icon">🔐</div>
+<h3>FELLAS API SECURITY</h3>
+<p>Monitor authorized API endpoints and response health.</p>
+<button onclick="location.href='fellas_api_security.html'">OPEN API MONITOR</button>
 </div>
 
 <div class="card">
-    <h3>File Integrity Checker</h3>
-    <button onclick="showNotice('File Integrity Checker')">Open Tool</button>
+<div class="icon">🌐</div>
+<h3>FELLAS NETWORK DEFENDER</h3>
+<p>Monitor network connectivity, public IP information and server health.</p>
+<button onclick="location.href='fellas_network_defender.html'">OPEN NETWORK DEFENDER</button>
 </div>
 
 <div class="card">
-    <h3>Security Log Analyser</h3>
-    <button onclick="showNotice('Security Log Analyser')">Open Tool</button>
+<div class="icon">🧠</div>
+<h3>FELLAS THREAT INTELLIGENCE</h3>
+<p>Inspect suspicious URLs for basic security warning signs.</p>
+<button onclick="location.href='fellas_threat_intelligence.html'">OPEN THREAT CENTER</button>
 </div>
 
 <div class="card">
-    <h3>Learning Centre</h3>
-    <button onclick="showNotice('Learning Centre')">Open Tool</button>
+<div class="icon">⚡</div>
+<h3>ONE-TAP EXECUTOR</h3>
+<p>Execute local diagnostic commands and inspect live results.</p>
+<button onclick="location.href='fellas_executor.html'">OPEN EXECUTOR</button>
+</div>
+
+
+<div class="card">
+<div class="icon">🌐</div>
+<h3>NETWORK DIAGNOSTICS</h3>
+<p>Network information and connectivity.</p>
+<button onclick="location.href='fellas_network.html'">OPEN</button>
 </div>
 
 <div class="card">
-    <h3>Settings</h3>
-    <button onclick="showNotice('Settings')">Open Settings</button>
+<div class="icon">🔐</div>
+<h3>PASSWORD ANALYSER</h3>
+<p>Evaluate password strength locally.</p>
+<button onclick="location.href='fellas_password.html'">OPEN</button>
 </div>
 
 <div class="card">
-    <h3>About FELLAS</h3>
-    <p>Discover the project, mission and developer.</p>
-    <button onclick="showNotice('About FELLAS')">Explore About</button>
+<div class="icon">📁</div>
+<h3>FILE INTEGRITY</h3>
+<p>Check file integrity using hashes.</p>
+<button onclick="location.href='fellas_file_checker.html'">OPEN</button>
 </div>
 
-<p>FELLAS CYBERLAB | VERSION 2.0</p>
+<div class="card">
+<div class="icon">📊</div>
+<h3>LOG ANALYSER</h3>
+<p>Review security log information.</p>
+<button onclick="location.href='fellas_log_analyser.html'">OPEN</button>
+</div>
+
+<div class="card">
+<div class="icon">🔎</div>
+<h3>URL SAFETY</h3>
+<p>Review suspicious website indicators.</p>
+<button onclick="location.href='fellas_url_safety.html'">OPEN</button>
+</div>
+
+<div class="card">
+<div class="icon">🔑</div>
+<h3>HASH GENERATOR</h3>
+<p>Generate SHA-256 file hashes.</p>
+<button onclick="location.href='fellas_hash_generator.html'">OPEN</button>
+</div>
+
+<div class="card">
+<div class="icon">📱</div>
+<h3>DEVICE AUDIT</h3>
+<p>Review Android security settings.</p>
+<button onclick="location.href='fellas_device_audit.html'">OPEN</button>
+</div>
+
+<div class="card">
+<div class="icon">🎓</div>
+<h3>CYBER ACADEMY</h3>
+<p>Learn practical cybersecurity.</p>
+<button onclick="location.href='fellas_learning_centre.html'">OPEN</button>
+</div>
+
+<div class="card">
+<div class="icon">⚙️</div>
+<h3>SETTINGS</h3>
+<p>FELLAS application settings.</p>
+<button onclick="location.href='fellas_settings.html'">OPEN</button>
+</div>
+
+
+<div class="card">
+<div class="icon">🌍</div>
+<h3>ABOUT FELLAS</h3>
+<p>Discover our mission, vision and global objectives.</p>
+<button onclick="location.href='fellas_about.html'">OPEN ABOUT</button>
+</div>
+
+<div class="card">
+<div class="icon">👨‍💻</div>
+<h3>DEVELOPER</h3>
+<p>Meet the creator behind FELLAS CYBERLAB GLOBAL.</p>
+<button onclick="location.href='fellas_developer.html'">MEET DEVELOPER</button>
+</div>
+
+</div>
+
+<div id="notice">
+<h3 id="noticeTitle">UNDER DEVELOPMENT</h3>
+<p>This FELLAS feature is currently being developed.</p>
+<p>DEVELOPER: FELLAS</p>
+<button onclick="closeNotice()">CLOSE</button>
+</div>
+
+</main>
+
+
+<div style="text-align:center;padding:20px;">
+<a href="fellas_contact.html"
+style="display:inline-block;padding:15px 25px;
+background:linear-gradient(135deg,#d6ad51,#00c8ff);
+color:#06101e;text-decoration:none;border-radius:10px;
+font-weight:bold;letter-spacing:1px;">
+✉ CONTACT FELLAS — DEVELOPER ACCESS
+</a>
+</div>
+
+<footer>
+<span>⌂<br>HOME</span>
+<span>🛡️<br>DEFENCE</span>
+<span>◈<br>TOOLS</span>
+<span>⚙️<br>SETTINGS</span>
+</footer>
 
 <script>
-function showNotice(feature) {
+function showNotice(name) {
     document.getElementById("noticeTitle").textContent =
-        feature + " — UNDER MAINTENANCE";
-
-    const notice = document.getElementById("maintenance");
-    notice.style.display = "block";
-    notice.scrollIntoView({ behavior: "smooth" });
+        name + " — UNDER DEVELOPMENT";
+    const box = document.getElementById("notice");
+    box.style.display = "block";
+    box.scrollIntoView({behavior:"smooth"});
 }
 
 function closeNotice() {
-    document.getElementById("maintenance").style.display = "none";
+    document.getElementById("notice").style.display = "none";
 }
+
+// FELLAS GLOBAL COMMAND FUNCTIONS
+
+function updateFellasClock() {
+    const clock = document.getElementById('liveClock');
+    if (clock) {
+        clock.textContent = new Date().toLocaleTimeString();
+    }
+}
+
+setInterval(updateFellasClock, 1000);
+updateFellasClock();
+
+const search = document.getElementById('toolSearch');
+
+if (search) {
+    search.addEventListener('input', function() {
+        const query = this.value.toLowerCase();
+        const cards = document.querySelectorAll('.grid .card');
+
+        cards.forEach(card => {
+            card.style.display =
+                card.textContent.toLowerCase().includes(query)
+                ? '' : 'none';
+        });
+    });
+}
+
+
 </script>
 
+<footer style="text-align:center;padding:25px 10px;color:#00c8ff;font-size:12px;letter-spacing:2px;">FELLAS CYBERLAB GLOBAL<br>FOUNDED BY FELLAS | LEARN • BUILD • PROTECT</footer>
 </body>
 </html>

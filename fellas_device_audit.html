@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fellas CyberLab</title>
+<style>
+body{background:#080d18;color:#00d9ff;font-family:Arial;padding:25px}
+input,textarea{display:block;width:95%;padding:12px;margin:15px 0;background:#101c2c;color:white;border:1px solid #00d9ff}
+button{padding:12px 20px;background:#00bde8;color:#00101a;border:0;font-weight:bold}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#fff}
+footer{margin-top:50px;text-align:center;font-size:12px}
+</style>
+</head>
+<body>
+<header><h2>FELLAS CYBERLAB GLOBAL</h2></header>
+<h1>DEVICE AUDIT</h1>
+<p>View basic browser and device information.</p>
+<button onclick="audit()">RUN AUDIT</button>
+<pre id="result"></pre>
+<script>
+function audit(){
+document.getElementById('result').textContent=
+'Platform: '+navigator.platform+
+'\nBrowser: '+navigator.userAgent+
+'\nLanguage: '+navigator.language+
+'\nScreen: '+screen.width+' x '+screen.height+
+'\nOnline: '+navigator.onLine;
+}
+</script>
+<footer>FOUNDED BY FELLAS | LEARN • BUILD • PROTECT</footer>
+</body>
+</html>

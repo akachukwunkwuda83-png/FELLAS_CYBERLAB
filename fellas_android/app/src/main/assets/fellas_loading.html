@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FELLAS CYBERLAB</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* { box-sizing: border-box; }
+body {
+  background: #080d18;
+  color: white;
+  font-family: Arial, sans-serif;
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.container { width: 85%; }
+.logo {
+  color: #00bfff;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+.subtitle {
+  color: #9bb4c9;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+.loader {
+  width: 45px;
+  height: 45px;
+  border: 4px solid #26364b;
+  border-top: 4px solid #00bfff;
+  border-radius: 50%;
+  margin: 35px auto;
+  animation: spin 1s linear infinite;
+}
+.bar {
+  width: 100%;
+  height: 5px;
+  background: #26364b;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.progress {
+  height: 100%;
+  width: 0%;
+  background: #00bfff;
+  animation: load 2.5s ease forwards;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes load {
+  to { width: 100%; }
+}
+.small {
+  color: #71879e;
+  font-size: 11px;
+  margin-top: 25px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="logo">FELLAS</div>
+  <h2>CYBERLAB</h2>
+  <p class="subtitle">YOUR PERSONAL SECURITY LEARNING HUB</p>
+  <div class="loader"></div>
+  <div class="bar"><div class="progress"></div></div>
+  <p>INITIALISING SYSTEM...</p>
+  <p class="small">FELLAS CYBERLAB | VERSION 2.0</p>
+</div>
+<script>
+setTimeout(function() {
+  window.location.href = "fellas_dashboard.html";
+}, 2800);
+</script>
+</body>
+</html>
